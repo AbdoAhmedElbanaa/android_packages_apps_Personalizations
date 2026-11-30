@@ -1,6 +1,6 @@
 <!--
      Copyright (C) 2023 the risingOS Android Project
-     Copyright (C) 2025 the RisingOS Revived Android Project
+     Copyright (C) 2025-2026 the RisingOS Revived Android Project
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
      You may obtain a copy of the License at
@@ -32,7 +32,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="64dp"
+                android:layout_marginTop="48dp"
                 android:layout_marginHorizontal="24dp"
                 android:background="@drawable/custom_preference_background"
                 android:orientation="vertical">
@@ -43,7 +43,42 @@
                     android:layout_height="wrap_content"
                     android:text="@string/font_preview_text"
                     android:textSize="20sp"
-                    android:padding="24dp" />
+                    android:paddingHorizontal="24dp"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/font_weights_preview_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="24dp"
+                    android:paddingBottom="20dp">
+
+                    <TextView
+                        android:id="@+id/font_weight_preview_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/font_preview_weight_regular"
+                        android:textSize="14sp"
+                        android:alpha="0.9" />
+
+                    <TextView
+                        android:id="@+id/font_weight_preview_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/font_preview_weight_medium"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/font_weight_preview_bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/font_preview_weight_bold"
+                        android:textSize="16sp" />
+                </LinearLayout>
                 
                 <View
                     android:id="@+id/custom_font_divider"
@@ -85,8 +120,17 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textSize="12sp"
-                                android:alpha="0.7" />
+                                android:textSize="13sp"
+                                android:alpha="0.85" />
+
+                            <TextView
+                                android:id="@+id/custom_font_weights_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textSize="11sp"
+                                android:alpha="0.65"
+                                android:visibility="gone" />
                         
                         </LinearLayout>
                         
@@ -104,26 +148,66 @@
                 </LinearLayout>
             
             </LinearLayout>
-            
-            <TextView
-                android:id="@+id/font_selector"
-                android:layout_width="wrap_content"
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginHorizontal="24dp"
-                android:paddingVertical="6dp"
-                android:paddingHorizontal="12dp"
-                android:background="@drawable/custom_background"
-                android:text="@string/font_picker_select_font"
-                android:textSize="16sp"
-                android:drawableEnd="@drawable/ic_dropdown"
-                android:drawablePadding="8dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/font_selector"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp"
+                    android:paddingHorizontal="14dp"
+                    android:background="@drawable/custom_background"
+                    android:text="@string/font_picker_select_font"
+                    android:textSize="16sp"
+                    android:drawableEnd="@drawable/ic_dropdown"
+                    android:drawablePadding="8dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/import_custom_font_button"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_custom_font"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/font_supported_formats_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginHorizontal="24dp"
+                android:text="@string/font_import_supported_hint"
+                android:textSize="12sp"
+                android:alpha="0.65" />
+
+            <ProgressBar
+                android:id="@+id/font_import_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="24dp"
+                android:indeterminate="true"
+                android:visibility="gone" />
             
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="28dp"
                 android:layout_marginHorizontal="24dp">
                 
                 <View
