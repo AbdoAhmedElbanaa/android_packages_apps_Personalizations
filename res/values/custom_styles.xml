@@ -27,4 +27,13 @@
         <item name="android:lineHeight">15sp</item>
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
+
+    <style name="FontCollectionPickerSheetTheme" parent="Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="bottomSheetStyle">@style/FontCollectionPickerSheetBottomSheet</item>
+    </style>
+
+    <style name="FontCollectionPickerSheetBottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/settingslib_materialColorSurface</item>
+    </style>
 </resources>
