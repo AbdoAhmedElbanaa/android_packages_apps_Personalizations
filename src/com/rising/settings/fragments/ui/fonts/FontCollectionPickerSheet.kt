@@ -80,10 +80,14 @@ class FontCollectionPickerSheet : BottomSheetDialogFragment() {
     private var sampleMode: SampleMode = SampleMode.BILINGUAL
     private var confirmed = false
 
-    override fun getTheme(): Int = R.style.SupervisionChooserDialogStyle
+    override fun getTheme(): Int = R.style.FontCollectionPickerSheetTheme
 
     override fun onCreateDialog(savedInstanceState: Bundle?): BottomSheetDialog {
         val dialog = super.onCreateDialog(savedInstanceState) as BottomSheetDialog
+        dialog.context.theme.applyStyle(
+            com.google.android.material.R.style.ThemeOverlay_Material3_DynamicColors_DayNight,
+            true
+        )
         dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
         dialog.setOnShowListener {
             val bottomSheet =
