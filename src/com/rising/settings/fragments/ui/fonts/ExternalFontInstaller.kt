@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2025 AxionOS
+ * Copyright (C) 2026 The RisingOS Revived Android Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,34 +18,38 @@ package com.rising.settings.fragments.ui.fonts
 
 import android.content.Context
 import android.graphics.Typeface
-import android.graphics.fonts.FontFileUtil
+import android.graphics.fonts.Font
+import android.graphics.fonts.FontFamily
+import android.graphics.fonts.FontFamilyUpdateRequest
 import android.graphics.fonts.FontManager
+import android.graphics.fonts.FontStyle
+import android.graphics.fonts.FontVariationAxis
 import android.net.Uri
-import android.os.FileUtils
 import android.os.ParcelFileDescriptor
 import android.os.ServiceManager
 import android.os.UserHandle
 import android.provider.Settings
+import android.text.FontConfig
 import android.util.Log
 import android.widget.Toast
 import com.android.internal.statusbar.IStatusBarService
+import com.android.internal.util.android.FontController
+import com.android.internal.util.android.ThemeUtils
 import com.android.settings.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
-import java.io.FileInputStream
-import java.nio.channels.FileChannel
 
 class ExternalFontInstaller(private val context: Context) {
 
     companion object {
         private const val TAG = "ExternalFontInstaller"
-        private const val CUSTOM_FONT_FILE = "cust_font.ttf"
-        private const val TEMP_PREVIEW_FONT = "preview_font.ttf"
+        private const val IMPORT_WORK_DIR = "font_import_preview"
         private const val OVERLAY_CATEGORY_FONT = "android.theme.customization.font"
-        const val DEFAULT_FONT_FAMILY = "Rookery-Regular"
-        private const val DEFAULT_FONT_OVERLAY = "com.android.theme.font.rookery"
+        const val CUSTOM_FONT_MARKER_FAMILY = FontController.CUSTOM_FONT_MARKER_FAMILY
+        const val SETTING_CUSTOM_FONT_NAME = "custom_font_name"
+        const val SETTING_CUSTOM_FONT_WEIGHTS = "custom_font_weights"
 
         fun rebootDevice() {
             runCatching {
@@ -57,110 +62,249 @@ class ExternalFontInstaller(private val context: Context) {
         }
     }
 
+    data class InstallOutcome(
+        val success: Boolean,
+        val displayName: String = "",
+        val weightsSummary: String = "",
+        val previewTypeface: Typeface? = null
+    )
+
     private val fontManager: FontManager = context.getSystemService(FontManager::class.java)
 
-    suspend fun loadTypefaceFromUri(uri: Uri): Typeface? = withContext(Dispatchers.IO) {
-        val tempFile = copyUriToCache(uri, TEMP_PREVIEW_FONT) ?: return@withContext null
-        val postScriptName = extractPostScriptName(tempFile) ?: run {
-            tempFile.delete()
-            return@withContext null
-        }
-        return@withContext Typeface.createFromFile(tempFile)
-    }
+    private fun importWorkDir(): File = File(context.cacheDir, IMPORT_WORK_DIR)
 
-    suspend fun installFontFromUri(uri: Uri): String? {
-        val fontFile = copyUriToCache(uri, CUSTOM_FONT_FILE) ?: run {
-            showToast(R.string.toast_failed_apply_font)
-            return null
+    suspend fun prepareFontsFromUris(uris: List<Uri>): FontInspector.PreparedFontImport? =
+        withContext(Dispatchers.IO) {
+            val decoded = FontFormatDecoder.decodeUrisToDirectory(context, uris, importWorkDir())
+                ?: return@withContext null
+            val inspected = FontInspector.inspectDecodedImport(decoded, buildTypefaces = true)
+            if (inspected == null) {
+                cleanupPreviewFont()
+            }
+            inspected
         }
 
-        val postScriptName = extractPostScriptName(fontFile) ?: run {
-            showToast(R.string.toast_invalid_font_file)
-            fontFile.delete()
-            return null
+    suspend fun installPreparedFont(
+        prepared: FontInspector.PreparedFontImport,
+        selectedFaces: List<FontInspector.FontFaceOption>
+    ): InstallOutcome = withContext(Dispatchers.IO) {
+        if (selectedFaces.isEmpty()) {
+            showToastOnMain(R.string.toast_failed_apply_font)
+            return@withContext InstallOutcome(false)
         }
 
-        if (!applyFontToSystem(fontFile)) {
-            fontFile.delete()
-            return null
-        }
+        val uniqueFiles = ArrayList<File>()
+        val fileToCompactIndex = HashMap<File, Int>()
+        val fdIndices = IntArray(selectedFaces.size)
+        val requestFonts = ArrayList<FontFamilyUpdateRequest.Font>(selectedFaces.size)
 
-        updateThemeOverlays()
-        cleanupPreviewFont()
-        return postScriptName
-    }
+        for ((i, face) in selectedFaces.withIndex()) {
+            val compactIdx = fileToCompactIndex.getOrPut(face.sourceFile) {
+                uniqueFiles.add(face.sourceFile)
+                uniqueFiles.size - 1
+            }
+            fdIndices[i] = compactIdx
 
-    private suspend fun copyUriToCache(uri: Uri, fileName: String): File? = withContext(Dispatchers.IO) {
-        try {
-            val cacheFile = File(context.cacheDir, fileName)
-            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
-                FileInputStream(pfd.fileDescriptor).use { input ->
-                    cacheFile.outputStream().use { output ->
-                        FileUtils.copy(input, output)
-                    }
+            val slant = if (face.targetItalic) {
+                FontStyle.FONT_SLANT_ITALIC
+            } else {
+                FontStyle.FONT_SLANT_UPRIGHT
+            }
+            val builder = FontFamilyUpdateRequest.Font.Builder(
+                face.postScriptName,
+                FontStyle(face.targetWeight.coerceIn(1, 1000), slant)
+            ).setIndex(face.ttcIndex)
+            if (face.variationSettings.isNotEmpty()) {
+                val axes = FontVariationAxis.fromFontVariationSettings(face.variationSettings)
+                if (axes != null) {
+                    builder.setAxes(axes.toList())
                 }
             }
-            cacheFile
+            requestFonts.add(builder.build())
+        }
+
+        val fds = ArrayList<ParcelFileDescriptor>(uniqueFiles.size)
+        val installResult = try {
+            for (file in uniqueFiles) {
+                fds.add(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY))
+            }
+            fontManager.installCustomFontFamily(fds, fdIndices, requestFonts)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to copy URI to cache", e)
-            null
-        }
-    }
-
-    private fun extractPostScriptName(fontFile: File): String? =
-        FileInputStream(fontFile).use { fis ->
-            val buffer = fis.channel.map(FileChannel.MapMode.READ_ONLY, 0, fis.channel.size())
-            FontFileUtil.getPostScriptName(buffer, 0)
+            Log.e(TAG, "Failed to install custom font family", e)
+            FontManager.RESULT_ERROR_FAILED_TO_WRITE_FONT_FILE
+        } finally {
+            for (pfd in fds) {
+                runCatching { pfd.close() }
+            }
         }
 
-    private fun applyFontToSystem(fontFile: File): Boolean {
-        return runCatching {
-            val result = ParcelFileDescriptor.open(fontFile, ParcelFileDescriptor.MODE_READ_ONLY)
-                .use { fontManager.installCustomFont(it) }
-
-            if (result != FontManager.RESULT_SUCCESS) {
-                Log.e(TAG, "installCustomFont failed with result $result")
-                showToast(R.string.toast_failed_apply_font)
-                false
-            } else true
-        }.getOrElse {
-            Log.e(TAG, "Failed to update system font", it)
-            false
+        if (installResult != FontManager.RESULT_SUCCESS) {
+            Log.e(TAG, "installCustomFontFamily failed with result $installResult")
+            val toastRes = if (installResult == FontManager.RESULT_ERROR_INVALID_FONT_FILE ||
+                installResult == FontManager.RESULT_ERROR_INVALID_FONT_NAME
+            ) {
+                R.string.toast_invalid_font_file
+            } else {
+                R.string.toast_failed_apply_font
+            }
+            showToastOnMain(toastRes)
+            return@withContext InstallOutcome(false)
         }
-    }
 
-    private fun updateThemeOverlays() {
+        resetThemeFontOverlayToDefault()
+
+        val weightsSummary = formatWeightsSummary(selectedFaces)
         val resolver = context.contentResolver
-        val userId = UserHandle.myUserId()
+        Settings.Secure.putStringForUser(
+            resolver,
+            SETTING_CUSTOM_FONT_NAME,
+            prepared.displayTitle,
+            UserHandle.USER_CURRENT
+        )
+        Settings.Secure.putStringForUser(
+            resolver,
+            SETTING_CUSTOM_FONT_WEIGHTS,
+            weightsSummary,
+            UserHandle.USER_CURRENT
+        )
 
-        val json = runCatching {
-            val current = Settings.Secure.getStringForUser(
-                resolver,
-                Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
-                userId
-            )
-            if (current.isNullOrEmpty()) JSONObject() else JSONObject(current)
-        }.getOrElse { JSONObject() }
+        val previewTypeface = FontInspector.buildCombinedPreviewTypeface(selectedFaces)
+            ?: loadInstalledCustomPreviewTypeface()
+        cleanupPreviewFont()
 
-        runCatching {
-            if (json.has(OVERLAY_CATEGORY_FONT)) json.remove(OVERLAY_CATEGORY_FONT)
-            json.put(OVERLAY_CATEGORY_FONT, DEFAULT_FONT_OVERLAY)
-
-            Settings.Secure.putStringForUser(
-                resolver,
-                Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
-                json.toString(),
-                userId
-            )
-        }.onFailure { Log.e(TAG, "Failed to persist custom font overlay", it) }
+        InstallOutcome(
+            success = true,
+            displayName = prepared.displayTitle,
+            weightsSummary = weightsSummary,
+            previewTypeface = previewTypeface
+        )
     }
 
-    private fun showToast(resId: Int) {
+    fun loadInstalledCustomPreviewTypeface(): Typeface? {
+        val customFonts = getInstalledCustomFontEntries()
+        if (!customFonts.isNullOrEmpty()) {
+            val built = buildTypefaceFromFontConfigList(customFonts)
+            if (built != null) return built
+        }
+        return runCatching {
+            Typeface.create(CUSTOM_FONT_MARKER_FAMILY, Typeface.NORMAL)
+        }.getOrNull()
+    }
+
+    fun getInstalledWeightsSummary(): String {
+        val customFonts = getInstalledCustomFontEntries()
+        if (!customFonts.isNullOrEmpty()) {
+            return customFonts
+                .sortedWith(compareBy<FontConfig.Font> { it.style.slant }.thenBy { it.style.weight })
+                .joinToString(" · ") { font ->
+                    val w = font.style.weight
+                    if (font.style.slant == FontStyle.FONT_SLANT_ITALIC) "${w}i" else w.toString()
+                }
+        }
+        return Settings.Secure.getStringForUser(
+            context.contentResolver,
+            SETTING_CUSTOM_FONT_WEIGHTS,
+            UserHandle.USER_CURRENT
+        ).orEmpty()
+    }
+
+    private fun getInstalledCustomFontEntries(): List<FontConfig.Font>? = runCatching {
+        fontManager.fontConfig.namedFamilyLists
+            .lastOrNull { it.name == CUSTOM_FONT_MARKER_FAMILY }
+            ?.families
+            ?.firstOrNull()
+            ?.fontList
+    }.onFailure {
+        Log.w(TAG, "Unable to read installed custom font config", it)
+    }.getOrNull()
+
+    private fun buildTypefaceFromFontConfigList(fonts: List<FontConfig.Font>): Typeface? = runCatching {
+        var builder: FontFamily.Builder? = null
+        val seen = HashSet<Long>()
+        for (cfg in fonts) {
+            val file = cfg.file
+            if (!file.isFile) continue
+            val styleKey = ((cfg.style.slant.toLong()) shl 32) or (cfg.style.weight.toLong() and 0xFFFFFFFFL)
+            if (!seen.add(styleKey)) continue
+            val fontBuilder = Font.Builder(file)
+                .setTtcIndex(cfg.ttcIndex)
+                .setWeight(cfg.style.weight.coerceIn(1, 1000))
+                .setSlant(cfg.style.slant)
+            if (cfg.fontVariationSettings.isNotEmpty()) {
+                fontBuilder.setFontVariationSettings(
+                    FontVariationAxis.fromFontVariationSettings(cfg.fontVariationSettings)
+                )
+            }
+            val builtFont = fontBuilder.build()
+            if (builder == null) {
+                builder = FontFamily.Builder(builtFont)
+            } else {
+                builder.addFont(builtFont)
+            }
+        }
+        val family = builder?.build() ?: return@runCatching null
+        Typeface.CustomFallbackBuilder(family).build()
+    }.onFailure {
+        Log.w(TAG, "Unable to construct live preview typeface from installed files", it)
+    }.getOrNull()
+
+    private fun formatWeightsSummary(faces: List<FontInspector.FontFaceOption>): String {
+        return faces
+            .sortedWith(compareBy<FontInspector.FontFaceOption> { it.targetItalic }.thenBy { it.targetWeight })
+            .joinToString(" · ") { face ->
+                if (face.targetItalic) "${face.targetWeight}i" else face.targetWeight.toString()
+            }
+    }
+
+    private fun resetThemeFontOverlayToDefault() {
+        runCatching {
+            ThemeUtils.getInstance(context).setOverlayEnabled(
+                OVERLAY_CATEGORY_FONT,
+                "android",
+                "android"
+            )
+        }.onFailure {
+            Log.w(TAG, "ThemeUtils reset overlay fallback to direct setting write", it)
+            val resolver = context.contentResolver
+            val userId = UserHandle.myUserId()
+            val json = runCatching {
+                val current = Settings.Secure.getStringForUser(
+                    resolver,
+                    Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
+                    userId
+                )
+                if (current.isNullOrEmpty()) JSONObject() else JSONObject(current)
+            }.getOrElse { JSONObject() }
+            if (json.has(OVERLAY_CATEGORY_FONT)) {
+                json.remove(OVERLAY_CATEGORY_FONT)
+                Settings.Secure.putStringForUser(
+                    resolver,
+                    Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
+                    json.toString(),
+                    userId
+                )
+            }
+        }
+    }
+
+    private suspend fun showToastOnMain(resId: Int) = withContext(Dispatchers.Main) {
         Toast.makeText(context, resId, Toast.LENGTH_SHORT).show()
     }
 
     /** Removes the custom text font. The custom emoji font is separate and stays. Blocking. */
     fun resetFontUpdates() {
+        Settings.Secure.putStringForUser(
+            context.contentResolver,
+            SETTING_CUSTOM_FONT_NAME,
+            "",
+            UserHandle.USER_CURRENT
+        )
+        Settings.Secure.putStringForUser(
+            context.contentResolver,
+            SETTING_CUSTOM_FONT_WEIGHTS,
+            "",
+            UserHandle.USER_CURRENT
+        )
         val result = fontManager.clearCustomFont()
         if (result != FontManager.RESULT_SUCCESS) {
             Log.e(TAG, "clearCustomFont failed with result $result")
@@ -168,12 +312,15 @@ class ExternalFontInstaller(private val context: Context) {
         cleanupPreviewFont()
     }
 
-    private fun cleanupPreviewFont() {
-        try {
-            val previewFile = File(context.cacheDir, TEMP_PREVIEW_FONT)
-            if (previewFile.exists()) previewFile.delete()
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to cleanup preview font", e)
+    fun cleanupPreviewFont() {
+        runCatching {
+            val workDir = importWorkDir()
+            if (workDir.exists()) workDir.deleteRecursively()
+            // Also clean legacy single preview files if leftover
+            File(context.cacheDir, "preview_font.ttf").delete()
+            File(context.cacheDir, "cust_font.ttf").delete()
+        }.onFailure {
+            Log.e(TAG, "Failed to cleanup preview font cache", it)
         }
     }
 }

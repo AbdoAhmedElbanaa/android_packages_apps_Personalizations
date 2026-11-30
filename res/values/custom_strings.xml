@@ -822,7 +822,37 @@
     <string name="font_preview_numbers">1234567890!@#%&amp;*()_+-=</string>
     <string name="active_content_desc">Active</string>
     <string name="toast_failed_apply_font">Failed to apply font</string>
-    <string name="toast_invalid_font_file">Invalid font file</string>
+    <string name="toast_invalid_font_file">Invalid or unsupported font file</string>
+    <string name="font_importing_message">Inspecting font files and weights…</string>
+    <string name="font_format_ttc">TTC Collection</string>
+    <string name="font_format_otc">OTC Collection</string>
+    <string name="font_format_variable">Variable Font</string>
+    <string name="font_format_bundle">Font Bundle</string>
+    <string name="font_format_woff">WOFF</string>
+    <string name="font_format_woff2">WOFF2</string>
+    <string name="font_format_zip">ZIP Archive</string>
+    <string name="font_format_single">Font File</string>
+    <string name="font_collection_subtitle">%1$s • %2$d weights detected</string>
+    <string name="font_select_all">Select all</string>
+    <string name="font_deselect_all">Deselect all</string>
+    <string name="font_selected_count">%1$d / %2$d selected</string>
+    <string name="font_apply_selected_weights">Apply weights (%1$d)</string>
+    <string name="font_preview_mode_bilingual">Both</string>
+    <string name="font_preview_mode_arabic">Arabic</string>
+    <string name="font_preview_mode_latin">English</string>
+    <string name="font_preview_sample_bilingual">أبجد هوز حطي كلمن • The quick brown fox 1234</string>
+    <string name="font_preview_sample_arabic">الأوزان المتعددة تمنح الواجهة مظهراً متناسقاً وواضحاً ١٢٣</string>
+    <string name="font_preview_sample_latin">Sphinx of black quartz, judge my vow 0123456789</string>
+    <string name="font_preview_weight_regular">Regular (400) — أبجد هوز • Regular text</string>
+    <string name="font_preview_weight_medium">Medium (500) — نص متوسط • Medium text</string>
+    <string name="font_preview_weight_bold">Bold (700) — نص عريض • Bold headline</string>
+    <string name="font_weight_italic_tag">Italic</string>
+    <string name="font_face_index_label">Face #%1$d</string>
+    <string name="font_weight_conflict_banner">Two or more selected weights share the same weight/style slot. Uncheck duplicates or tap a weight badge to reassign its slot.</string>
+    <string name="font_weight_conflict_item">Slot conflict — tap badge to reassign</string>
+    <string name="font_custom_weights_summary">Weights: %1$s</string>
+    <string name="font_custom_applied_success">Custom font weights applied. Reboot to update all system apps.</string>
+    <string name="font_import_supported_hint">Supports TTF, OTF, TTC, OTC, WOFF, WOFF2, Variable &amp; ZIP</string>
 
     <!-- Status bar - Icon tinting -->
     <string name="status_bar_tint_icons_title">Tint status bar icons</string>
