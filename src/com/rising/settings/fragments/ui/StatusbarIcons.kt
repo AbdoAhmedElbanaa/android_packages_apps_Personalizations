@@ -17,10 +17,14 @@
 package com.rising.settings.fragments.ui
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.drawable.Drawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -184,6 +188,29 @@ class StatusbarIcons : OptimizedSettingsFragment() {
         
         overlayMap.forEach { (target, category) ->
             enableOverlay(category, target, pattern)
+        }
+
+        context?.let { ctx ->
+            val hasCustomSignalOverlay = mThemeUtils?.getOverlayInfos(
+                "android.theme.customization.signal_icon",
+                "android"
+            )?.any { it.isEnabled } == true
+            if (!hasCustomSignalOverlay) {
+                Settings.System.putInt(
+                    ctx.contentResolver,
+                    "signal_icon_use_overlays",
+                    if (pattern.isEmpty()) 0 else 1
+                )
+            }
+            Handler(Looper.getMainLooper()).postDelayed({
+                try {
+                    val intent = Intent("com.android.systemui.RELOAD_MOBILE_ICONS").apply {
+                        setPackage("com.android.systemui")
+                    }
+                    ctx.sendBroadcast(intent)
+                } catch (_: Exception) {
+                }
+            }, 300)
         }
     }
 

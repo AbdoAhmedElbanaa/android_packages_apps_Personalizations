@@ -18,6 +18,7 @@
 package com.rising.settings.fragments.ui
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Canvas
@@ -51,6 +52,18 @@ class SignalIcons : OptimizedSettingsFragment() {
 
     companion object {
         private const val TAG = "SignalIcons"
+        private const val ACTION_RELOAD_MOBILE_ICONS = "com.android.systemui.RELOAD_MOBILE_ICONS"
+
+        private fun sendReloadBroadcast(context: Context) {
+            try {
+                val intent = Intent(ACTION_RELOAD_MOBILE_ICONS).apply {
+                    setPackage("com.android.systemui")
+                }
+                context.sendBroadcast(intent)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to send reload broadcast", e)
+            }
+        }
     }
 
     private var mRecyclerView: RecyclerView? = null
@@ -159,6 +172,10 @@ class SignalIcons : OptimizedSettingsFragment() {
                     mThemeUtils?.setOverlayEnabled(mCategory, pkg, "android")
                     updateActivatedStatus(oldPkg)
                     updateActivatedStatus(mSelectedPkg)
+
+                    Handler(android.os.Looper.getMainLooper()).postDelayed({
+                        sendReloadBroadcast(context)
+                    }, 300)
                 }
             }
         }
