@@ -28,6 +28,13 @@
         lineage:position="top" />
 
     <com.android.settings.preferences.ui.AdaptivePreference
+        android:title="@string/depth_wallpaper_models_title">
+        <intent
+            android:targetPackage="org.lunaris.lockstyles"
+            android:targetClass="org.lunaris.lockstyles.models.ModelActivity" />
+    </com.android.settings.preferences.ui.AdaptivePreference>
+
+    <com.android.settings.preferences.ui.AdaptivePreference
         android:key="depth_wallpaper_extract_now"
         android:dependency="depth_wallpaper_enabled"
         android:title="@string/depthwall_extract_now_title"
