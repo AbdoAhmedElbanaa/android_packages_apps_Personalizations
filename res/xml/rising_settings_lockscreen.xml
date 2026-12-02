@@ -163,6 +163,58 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="lockscreen_notif_icons_category"
+        android:title="@string/lockscreen_notif_icons_category">
+
+        <com.android.settings.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_notification_minimalism"
+            android:title="@string/lockscreen_notif_icons_compact_title"
+            android:summary="@string/lockscreen_notif_icons_compact_summary"
+            android:defaultValue="true"
+            lineage:position="top" />
+
+        <com.android.settings.preferences.SystemSettingListPreference
+            android:key="lockscreen_notif_icons_alignment"
+            android:title="@string/lockscreen_notif_icons_alignment_title"
+            android:entries="@array/lockscreen_notif_icons_alignment_entries"
+            android:entryValues="@array/lockscreen_notif_icons_alignment_values"
+            android:dependency="lock_screen_notification_minimalism"
+            android:defaultValue="0" />
+
+        <com.android.settings.preferences.SystemSettingListPreference
+            android:key="lockscreen_notif_icons_style"
+            android:title="@string/lockscreen_notif_icons_style_title"
+            android:entries="@array/lockscreen_notif_icons_style_entries"
+            android:entryValues="@array/lockscreen_notif_icons_style_values"
+            android:dependency="lock_screen_notification_minimalism"
+            android:defaultValue="0" />
+
+        <com.android.settings.preferences.SystemSettingSeekBarPreference
+            android:key="lockscreen_notif_icons_offset_y"
+            android:title="@string/lockscreen_notif_icons_offset_y_title"
+            android:summary="@string/lockscreen_notif_icons_offset_y_summary"
+            android:defaultValue="0"
+            settings:interval="2"
+            settings:units="dp"
+            android:max="180"
+            settings:min="-120"
+            android:dependency="lock_screen_notification_minimalism" />
+
+        <com.android.settings.preferences.SystemSettingSeekBarPreference
+            android:key="lockscreen_notif_icons_margin_x"
+            android:title="@string/lockscreen_notif_icons_margin_x_title"
+            android:summary="@string/lockscreen_notif_icons_margin_x_summary"
+            android:defaultValue="0"
+            settings:interval="2"
+            settings:units="dp"
+            android:max="64"
+            settings:min="0"
+            android:dependency="lock_screen_notification_minimalism"
+            lineage:position="bottom" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="lockscreen_gestures_category"
         android:title="@string/gestures_title">
 

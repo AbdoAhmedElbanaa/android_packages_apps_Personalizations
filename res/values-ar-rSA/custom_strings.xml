@@ -1203,4 +1203,21 @@
     <string name="font_custom_weights_summary">الأوزان المفعّلة: %1$s</string>
     <string name="font_custom_applied_success">تم تطبيق أوزان الخط المخصص. أعد التشغيل لتطبيقها على كامل النظام.</string>
     <string name="font_import_supported_hint">يدعم TTF و OTF و TTC و OTC و WOFF و WOFF2 والخطوط المتغيرة و ZIP</string>
+
+    <!-- Lockscreen compact notification icons -->
+    <string name="lockscreen_notif_icons_category">أيقونات إشعارات شاشة القفل</string>
+    <string name="lockscreen_notif_icons_compact_title">أيقونات مضغوطة على شاشة القفل</string>
+    <string name="lockscreen_notif_icons_compact_summary">عرض إشعارات شاشة القفل كشريط أيقونات فقط</string>
+    <string name="lockscreen_notif_icons_alignment_title">محاذاة منطقة الأيقونات</string>
+    <string name="lockscreen_notif_icons_align_left">يسار</string>
+    <string name="lockscreen_notif_icons_align_center">وسط</string>
+    <string name="lockscreen_notif_icons_align_right">يمين</string>
+    <string name="lockscreen_notif_icons_style_title">شكل منطقة الأيقونات</string>
+    <string name="lockscreen_notif_icons_style_pill">كبسولة موحّدة</string>
+    <string name="lockscreen_notif_icons_style_circles">دوائر منفصلة</string>
+    <string name="lockscreen_notif_icons_style_clean">أيقونات بدون خلفية</string>
+    <string name="lockscreen_notif_icons_offset_y_title">الموضع الرأسي</string>
+    <string name="lockscreen_notif_icons_offset_y_summary">تحريك منطقة الأيقونات لأعلى أو لأسفل على شاشة القفل</string>
+    <string name="lockscreen_notif_icons_margin_x_title">الهامش الجانبي</string>
+    <string name="lockscreen_notif_icons_margin_x_summary">مسافة الحافة الجانبية عند اختيار اليسار أو اليمين</string>
 </resources>

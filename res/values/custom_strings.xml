@@ -3529,4 +3529,21 @@
     <string name="battery_discharging">Discharging</string>
     <string name="storage_card_used">used</string>
     <string name="storage_available">Available</string>
+
+    <!-- Lockscreen compact notification icons -->
+    <string name="lockscreen_notif_icons_category">Notification icons</string>
+    <string name="lockscreen_notif_icons_compact_title">Compact icons on lock screen</string>
+    <string name="lockscreen_notif_icons_compact_summary">Show lock screen notifications as a compact icon bar</string>
+    <string name="lockscreen_notif_icons_alignment_title">Icon bar alignment</string>
+    <string name="lockscreen_notif_icons_align_left">Left</string>
+    <string name="lockscreen_notif_icons_align_center">Center</string>
+    <string name="lockscreen_notif_icons_align_right">Right</string>
+    <string name="lockscreen_notif_icons_style_title">Icon bar style</string>
+    <string name="lockscreen_notif_icons_style_pill">Compact pill</string>
+    <string name="lockscreen_notif_icons_style_circles">Floating circles</string>
+    <string name="lockscreen_notif_icons_style_clean">Clean (no background)</string>
+    <string name="lockscreen_notif_icons_offset_y_title">Vertical offset</string>
+    <string name="lockscreen_notif_icons_offset_y_summary">Adjust the vertical position of lock screen notification icons</string>
+    <string name="lockscreen_notif_icons_margin_x_title">Horizontal margin</string>
+    <string name="lockscreen_notif_icons_margin_x_summary">Adjust the side margin when aligned left or right</string>
 </resources>
