@@ -54,9 +54,36 @@
     <string name="face_unlock_animation_title">Face unlock animation</string>
     <string name="face_unlock_animation_summary">Show the scanning, success and failure animation on the lock screen while unlocking with your face</string>
 
-    <!-- Revamped bottom bar UI -->
+    <!-- Revamped bottom bar UI (PenguinOS Liquid Glass Tab Bars) -->
     <string name="penguin_glass_tab_bars_title">Enable BottomBar UI Revamp</string>
-    <string name="penguin_glass_tab_bars_summary">IOS Style BottomBar UI for google apps</string>
+    <string name="penguin_glass_tab_bars_summary">PenguinOS Liquid Glass floating bottom bar with sliding navigator</string>
+    <string name="glass_tab_bars_settings_title">BottomBar UI Revamp settings</string>
+    <string name="glass_tab_bars_settings_summary">Configure blur, tint, frost, highlight, refraction, and per-app modes</string>
+    <string name="glass_tab_bars_apps_title">Choose apps</string>
+    <string name="glass_tab_bars_apps_summary">Set each app to Float, Above content, or Off (fixes layout issues per app)</string>
+    <string name="glass_tab_bars_apps_default_count">All apps float by default</string>
+    <string name="glass_tab_bars_apps_custom_count">%1$d apps customized</string>
+    <string name="glass_tab_bars_apps_empty">No matching apps found</string>
+    <string name="glass_tab_bars_show_system">Show system apps</string>
+    <string name="glass_tab_bars_reset_apps">Reset</string>
+    <string name="glass_tab_bars_mode_float">Float</string>
+    <string name="glass_tab_bars_mode_above">Above</string>
+    <string name="glass_tab_bars_mode_off">Off</string>
+    <string name="glass_tab_bars_appearance_title">Liquid Glass appearance</string>
+    <string name="glass_tab_bars_blur_title">Blur strength</string>
+    <string name="glass_tab_bars_blur_summary">How strongly content blurs behind the glass bar</string>
+    <string name="glass_tab_bars_tint_title">Tint</string>
+    <string name="glass_tab_bars_tint_summary">Negative values darken the glass; positive values lighten it</string>
+    <string name="glass_tab_bars_frost_title">Frost</string>
+    <string name="glass_tab_bars_frost_summary">Opacity of the milky glass wash</string>
+    <string name="glass_tab_bars_highlight_title">Highlight</string>
+    <string name="glass_tab_bars_highlight_summary">Brightness of the glass rim and edge sheen</string>
+    <string name="glass_tab_bars_refraction_title">Refraction</string>
+    <string name="glass_tab_bars_refraction_summary">How strongly the glass rim bends background content</string>
+    <string name="glass_tab_bars_reset_title">Reset appearance</string>
+    <string name="glass_tab_bars_reset_summary">Restore default PenguinOS Liquid Glass values</string>
+    <string name="glass_tab_bars_reset_done">Glass appearance reset to defaults</string>
+    <string name="glass_tab_bars_footer">Ported from PenguinOS (Project-PenguinOS). Reopen an app to apply new appearance settings. Google Photos and Pixel Camera are off by default.</string>
 
     <!-- Compose QS Customizations -->
     <string name="qqs_show_brightness_slider_title">Show brightness slider in QQS</string>

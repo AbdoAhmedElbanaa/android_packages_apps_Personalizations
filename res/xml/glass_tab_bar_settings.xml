@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The PenguinOS Project & RisingOS Revived
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/glass_tab_bars_settings_title">
+
+    <com.android.settings.preferences.SecureSettingSwitchPreference
+        android:key="penguin_glass_tab_bars"
+        android:title="@string/penguin_glass_tab_bars_title"
+        android:summary="@string/penguin_glass_tab_bars_summary"
+        android:defaultValue="true"
+        app:position="top" />
+
+    <com.android.settings.preferences.ui.AdaptivePreference
+        android:key="penguin_glass_tab_bars_apps"
+        android:title="@string/glass_tab_bars_apps_title"
+        android:summary="@string/glass_tab_bars_apps_summary"
+        android:fragment="com.rising.settings.fragments.GlassTabBarAppsSettings"
+        app:position="bottom" />
+
+    <PreferenceCategory
+        android:key="glass_tab_bars_appearance_category"
+        android:title="@string/glass_tab_bars_appearance_title">
+
+        <com.android.settings.preferences.SecureSettingSeekBarPreference
+            android:key="penguin_liquid_glass_blur"
+            android:title="@string/glass_tab_bars_blur_title"
+            android:summary="@string/glass_tab_bars_blur_summary"
+            android:max="200"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:defaultValue="100"
+            app:position="top" />
+
+        <com.android.settings.preferences.SecureSettingSeekBarPreference
+            android:key="penguin_liquid_glass_tint"
+            android:title="@string/glass_tab_bars_tint_title"
+            android:summary="@string/glass_tab_bars_tint_summary"
+            android:max="100"
+            settings:min="-100"
+            settings:interval="5"
+            settings:showSign="true"
+            settings:units="%"
+            android:defaultValue="0" />
+
+        <com.android.settings.preferences.SecureSettingSeekBarPreference
+            android:key="penguin_liquid_glass_frost"
+            android:title="@string/glass_tab_bars_frost_title"
+            android:summary="@string/glass_tab_bars_frost_summary"
+            android:max="200"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:defaultValue="100" />
+
+        <com.android.settings.preferences.SecureSettingSeekBarPreference
+            android:key="penguin_liquid_glass_highlight"
+            android:title="@string/glass_tab_bars_highlight_title"
+            android:summary="@string/glass_tab_bars_highlight_summary"
+            android:max="200"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:defaultValue="100" />
+
+        <com.android.settings.preferences.SecureSettingSeekBarPreference
+            android:key="penguin_liquid_glass_refraction"
+            android:title="@string/glass_tab_bars_refraction_title"
+            android:summary="@string/glass_tab_bars_refraction_summary"
+            android:max="100"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:defaultValue="60" />
+
+        <com.android.settings.preferences.ui.AdaptivePreference
+            android:key="glass_tab_bars_reset"
+            android:title="@string/glass_tab_bars_reset_title"
+            android:summary="@string/glass_tab_bars_reset_summary"
+            app:position="bottom" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="glass_tab_bars_footer"
+        android:title="@string/glass_tab_bars_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+
+</PreferenceScreen>
