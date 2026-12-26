@@ -1220,4 +1220,35 @@
     <string name="lockscreen_notif_icons_offset_y_summary">تحريك منطقة الأيقونات لأعلى أو لأسفل على شاشة القفل</string>
     <string name="lockscreen_notif_icons_margin_x_title">الهامش الجانبي</string>
     <string name="lockscreen_notif_icons_margin_x_summary">مسافة الحافة الجانبية عند اختيار اليسار أو اليمين</string>
+
+    <!-- Revamped bottom bar UI (PenguinOS Liquid Glass Tab Bars) -->
+    <string name="penguin_glass_tab_bars_title">تفعيل تطوير الشريط السفلي</string>
+    <string name="penguin_glass_tab_bars_summary">شريط سفلي عائم بتأثير زجاج سائل (PenguinOS Liquid Glass) مع مؤشر منزلق</string>
+    <string name="glass_tab_bars_settings_title">إعدادات الشريط السفلي المطور</string>
+    <string name="glass_tab_bars_settings_summary">التحكم في الضبابية واللون والشفافية والإضاءة والانكسار ووضع كل تطبيق</string>
+    <string name="glass_tab_bars_apps_title">اختيار التطبيقات</string>
+    <string name="glass_tab_bars_apps_summary">اختر لكل تطبيق: عائم فوق المحتوى، أو أعلى المحتوى، أو إيقاف</string>
+    <string name="glass_tab_bars_apps_default_count">جميع التطبيقات في الوضع العائم افتراضيًا</string>
+    <string name="glass_tab_bars_apps_custom_count">تم تخصيص %1$d تطبيق</string>
+    <string name="glass_tab_bars_apps_empty">لم يتم العثور على تطبيقات مطابقة</string>
+    <string name="glass_tab_bars_show_system">إظهار تطبيقات النظام</string>
+    <string name="glass_tab_bars_reset_apps">إعادة تعيين</string>
+    <string name="glass_tab_bars_mode_float">عائم</string>
+    <string name="glass_tab_bars_mode_above">أعلى</string>
+    <string name="glass_tab_bars_mode_off">إيقاف</string>
+    <string name="glass_tab_bars_appearance_title">مظهر الزجاج السائل</string>
+    <string name="glass_tab_bars_blur_title">قوة الضبابية</string>
+    <string name="glass_tab_bars_blur_summary">شدة تغبيش المحتوى خلف الشريط الزجاجي</string>
+    <string name="glass_tab_bars_tint_title">الصبغة (Tint)</string>
+    <string name="glass_tab_bars_tint_summary">القيم السالبة تغمّق الزجاج والموجبة تفتّحه</string>
+    <string name="glass_tab_bars_frost_title">التعتيم الزجاجي (Frost)</string>
+    <string name="glass_tab_bars_frost_summary">كثافة الطبقة الزجاجية الضبابية</string>
+    <string name="glass_tab_bars_highlight_title">إضاءة الحواف</string>
+    <string name="glass_tab_bars_highlight_summary">سطوع لمعان حافة الكبسولة والمؤشر</string>
+    <string name="glass_tab_bars_refraction_title">انكسار الضوء</string>
+    <string name="glass_tab_bars_refraction_summary">مدى انحناء الصورة خلف حواف الزجاج</string>
+    <string name="glass_tab_bars_reset_title">إعادة ضبط المظهر</string>
+    <string name="glass_tab_bars_reset_summary">استعادة قيم PenguinOS الافتراضية للزجاج السائل</string>
+    <string name="glass_tab_bars_reset_done">تمت إعادة ضبط مظهر الزجاج السائل</string>
+    <string name="glass_tab_bars_footer">ميزة مقتبسة من روم PenguinOS (Project-PenguinOS). أعد فتح التطبيق لتطبيق التغييرات. صور Google وكاميرا Pixel مستثناة افتراضيًا.</string>
 </resources>

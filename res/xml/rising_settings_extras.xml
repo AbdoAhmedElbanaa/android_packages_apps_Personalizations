@@ -20,13 +20,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/extras_toolbox_title">
 
-        <!-- Revamped bottom bar UI -->
+        <!-- Revamped bottom bar UI (PenguinOS Liquid Glass Tab Bars) -->
         <com.android.settings.preferences.SecureSettingSwitchPreference
             android:key="penguin_glass_tab_bars"
             android:title="@string/penguin_glass_tab_bars_title"
             android:summary="@string/penguin_glass_tab_bars_summary"
             android:defaultValue="true"
             app:position="top" />
+
+        <com.android.settings.preferences.ui.AdaptivePreference
+            android:key="penguin_glass_tab_bars_settings"
+            android:title="@string/glass_tab_bars_settings_title"
+            android:summary="@string/glass_tab_bars_settings_summary"
+            android:fragment="com.rising.settings.fragments.GlassTabBarSettings" />
 
         <!-- Dialog and toast blur -->
         <com.android.settings.preferences.SystemSettingSwitchPreference
@@ -78,8 +84,8 @@
              >
             <intent
                 android:action="android.intent.action.MAIN"
-                android:targetPackage="io.chaldeaprjkt.gamespace"
-                android:targetClass="io.chaldeaprjkt.gamespace.settings.SettingsActivity" />
+                android:targetPackage="com.crdroid.gamespace"
+                android:targetClass="com.crdroid.gamespace.settings.SettingsActivity" />
         </com.android.settings.preferences.ui.AdaptivePreference>
 
         <!-- Pocket Judge -->
