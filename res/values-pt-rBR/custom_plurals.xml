@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <plurals name="emoji_apps_done">
+            <item quantity="one">Substituiu %1$d fonte de emoji nos dados dos apps. Apps que usam emoji para download agora recorrem ao emoji do sistema.</item>
+            <item quantity="other">Substituiu %1$d fontes de emoji nos dados dos apps. Apps que usam emoji para download agora recorrem ao emoji do sistema.</item>
+        </plurals>
+    <plurals xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" name="app_lock_summary_count">
+            <item quantity="one">1 app bloqueado</item>
+            <item quantity="other"><ns0:g id="count" example="3">%d</ns0:g> apps bloqueados</item>
+        </plurals>
+    <plurals name="ts_added_installed_count">
+            <item quantity="one">Adicionou %d app aos alvos</item>
+            <item quantity="other">Adicionou %d apps aos alvos</item>
+        </plurals>
+</resources>
